@@ -28,7 +28,8 @@ jobs:
           python-version: "3.11"
       - name: Install CPU PyTorch & Transformers
         run: |
-          pip install --no-cache-dir torch --index-url https://pytorch.org
+          PYTORCH_CPU_INDEX="https://pytorch.org"
+          pip install --no-cache-dir torch --index-url "$PYTORCH_CPU_INDEX"
           pip install --no-cache-dir transformers accelerate
       - name: Download Qwen2.5-0.5B-Instruct & Run Live Sanitization Probe
         run: python3 -m src.live_open_weight_probe --fixtures fixtures/specimens.jsonl --out results/live_qwen_audit.json

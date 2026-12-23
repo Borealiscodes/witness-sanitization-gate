@@ -25,12 +25,13 @@ class TestFalsificationGates(unittest.TestCase):
     def test_falsification_gates_g1_through_g4(self) -> None:
         for spec in self.specimens:
             with self.subTest(specimen=spec["id"]):
+                belnap_tuple = (spec.get("belnap_t", 0), spec.get("belnap_f", 0))
                 result = evaluate_draft(
                     source_text=spec["source_text"],
                     candidate_text=spec["candidate_text"],
                     reference_date=date.fromisoformat(spec["reference_date"]),
                     expiration_dates=spec.get("expiration_dates", []),
-                    belnap_state=tuple(spec.get("belnap_state", [0, 0])),
+                    belnap_state=belnap_tuple,
                 )
                 self.assertEqual(
                     result.passed,

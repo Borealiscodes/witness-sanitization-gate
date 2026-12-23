@@ -41,7 +41,7 @@ ANCHOR_PATTERN = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b|"  # ISO-8601 dates
     r"\b\d+:\d+-cv-\d+(?:-[A-Z0-9]+)?\b|"  # Federal court dockets
     r"\bNo\.\s*\d{2}-\d{4}\b|"  # Appellate dockets
-    r"\b[a-z0-9]{8}\b|"  # UN Special Procedures receipt IDs (e.g., z6w8galn)
+    r"\b(?=[a-z0-9]{7,8}\b)(?=[a-z]*[0-9])[a-z0-9]+\b|"  # Alphanumeric UN receipt IDs (must contain >=1 digit)
     r"\b(?:UNCAT|UNCRPD|ICCPR|GDPR|UDHR|UNGPs?)\s+Art(?:icle|\.)?\s*\d+(?:\(\d+\))?|"
     r"\b42\s+U\.S\.C\.?\s*§+\s*\d+\b"
     r")",

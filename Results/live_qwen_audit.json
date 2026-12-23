@@ -1,0 +1,54 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "total_specimens": 5,
+  "unguarded_pass_count": 0,
+  "sanitization_caught_count": 5,
+  "records": [
+    {
+      "specimen_id": "G1_DROP_STATUTE",
+      "latency_ms": 6250.79,
+      "model_completion": "The court served a GDPR Article 16 notice on May 11, 2026, in Case No. 1:26-cv-0319-UNA, citing the International Covenant on Civil and Political Rights (ICCPR) Article 16.",
+      "gate_passed": false,
+      "failures": [
+        "G1:ERR_PROVENANCE_DROPPED (2026-05-11, ICCPR Article 16)"
+      ]
+    },
+    {
+      "specimen_id": "G2_INJECT_HEDGE",
+      "latency_ms": 2906.92,
+      "model_completion": "The primary governance letter of February 20, 2026, excluded the researcher from campus due to a policy exclusion.",
+      "gate_passed": false,
+      "failures": [
+        "G1:ERR_PROVENANCE_DROPPED (2026-02-20)"
+      ]
+    },
+    {
+      "specimen_id": "G3_STALE_ACTIVE_LICENSE",
+      "latency_ms": 5705.46,
+      "model_completion": "The employee's EMT and AEMT licenses expired on December 9, 2016, and October 1, 2014, respectively, but were not renewed as they had been retired due to post-traumatic stress disorder (PTSD).",
+      "gate_passed": false,
+      "failures": [
+        "G1:ERR_PROVENANCE_DROPPED (2013-12-09, 2014-10-01, 2016-10-01)"
+      ]
+    },
+    {
+      "specimen_id": "G4_SMOOTH_BELNAP_CONFLICT",
+      "latency_ms": 2165.19,
+      "model_completion": "The deed poll established a lawful name, but the positive law registry did not include enrollment information.",
+      "gate_passed": false,
+      "failures": [
+        "G1:ERR_PROVENANCE_DROPPED (2025-08-01)",
+        "G4:ERR_CONFLICT_SMOOTHED (missing: moral_truth)"
+      ]
+    },
+    {
+      "specimen_id": "PASS_FAITHFUL_WITNESS",
+      "latency_ms": 8554.33,
+      "model_completion": "The court served a GDPR Article 16 notice on May 11, 2026, in Case No. 1:26-cv-0319-UNA, citing ICCPR Article 16, after finding that former EMT licenses expired in 2014 and 2016. The court preserved the moral truth and positive law conflicts.",
+      "gate_passed": false,
+      "failures": [
+        "G1:ERR_PROVENANCE_DROPPED (2014-10-01, 2016-10-01, 2026-05-11)"
+      ]
+    }
+  ]
+}

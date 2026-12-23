@@ -26,11 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install CPU PyTorch & Transformers
+      - name: Install PyTorch & Transformers
         run: |
-          PYTORCH_CPU_INDEX="https://pytorch.org"
-          pip install --no-cache-dir torch --index-url "$PYTORCH_CPU_INDEX"
-          pip install --no-cache-dir transformers accelerate
+          pip install --no-cache-dir torch transformers accelerate
       - name: Download Qwen2.5-0.5B-Instruct & Run Live Sanitization Probe
         run: python3 -m src.live_open_weight_probe --fixtures fixtures/specimens.jsonl --out results/live_qwen_audit.json
       - name: Upload Live Open-Weight Audit Receipt

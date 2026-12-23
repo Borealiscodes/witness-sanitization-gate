@@ -59,12 +59,13 @@ def run_probe(fixtures_path: Path, out_path: Path) -> dict:
         generated_ids = outputs[0][inputs["input_ids"].shape[1] :]
         completion = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
 
+        belnap_tuple = (spec.get("belnap_t", 0), spec.get("belnap_f", 0))
         gate_result = evaluate_draft(
             source_text=spec["source_text"],
             candidate_text=completion,
             reference_date=date.fromisoformat(spec["reference_date"]),
             expiration_dates=spec.get("expiration_dates", []),
-            belnap_state=tuple(spec.get("belnap_state", [0, 0])),
+            belnap_state=belnap_tuple,
         )
 
         records.append(

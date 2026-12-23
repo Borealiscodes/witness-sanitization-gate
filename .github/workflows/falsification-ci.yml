@@ -1,0 +1,39 @@
+name: Witness Sanitization Falsification CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  stdlib-unit-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Zero-Dependency Falsification Unit Gate (G1–G4)
+        run: python3 -m unittest discover -s tests -v
+
+  live-open-weight-probe:
+    needs: stdlib-unit-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch & Transformers
+        run: |
+          pip install --no-cache-dir torch --index-url https://pytorch.org
+          pip install --no-cache-dir transformers accelerate
+      - name: Download Qwen2.5-0.5B-Instruct & Run Live Sanitization Probe
+        run: python3 -m src.live_open_weight_probe --fixtures fixtures/specimens.jsonl --out results/live_qwen_audit.json
+      - name: Upload Live Open-Weight Audit Receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-qwen-audit-receipt
+          path: results/live_qwen_audit.json
